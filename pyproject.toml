@@ -1,0 +1,13 @@
+[project]
+name = "studyflowapi"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.1",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standart]>=0.56.0",
+]
