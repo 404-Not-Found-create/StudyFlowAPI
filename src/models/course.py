@@ -17,9 +17,9 @@ class CourseORM(Base):
     description: Mapped[str | None] = mapped_column(String, nullable=True)
     img_url: Mapped[str] = mapped_column(String)
 
-    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     owner: Mapped["UserORM"] = relationship("UserORM", back_populates="courses")
 
-    lessons: Mapped[list["LessonORM"] | None] = relationship(
-        "LessonORM", back_populates="courses"
+    lessons: Mapped[list["LessonORM"]] = relationship(
+        "LessonORM", back_populates="course", cascade='all, delete-orphan'
     )

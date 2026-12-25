@@ -12,9 +12,11 @@ if TYPE_CHECKING:
 class UserORM(Base):
     __tablename__ = "users"
 
-    username: Mapped[str] = mapped_column(String)
-    password: Mapped[int] = mapped_column(String)
-
-    courses: Mapped[list["CourseORM"] | None] = relationship(
-        "CourseORM", back_populates="owner"
+    username: Mapped[str] = mapped_column(String, unique=True)
+    password: Mapped[str] = mapped_column(String)
+    first_name: Mapped[str] = mapped_column(String)
+    last_name: Mapped[str | None] = mapped_column(String, nullable=True)
+    
+    courses: Mapped[list["CourseORM"]] = relationship(
+        "CourseORM", back_populates="owner", cascade="all, delete-orphan"
     )
