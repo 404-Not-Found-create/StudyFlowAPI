@@ -5,9 +5,9 @@ from src.core.config import settings
 
 # === Create Engine & SessionMaker ===
 engine = create_async_engine(url=settings.database_url)
-SessionLocale = async_sessionmaker[AsyncSession](bind=engine, expire_on_commit=False)
+SessionLocal = async_sessionmaker[AsyncSession](bind=engine, expire_on_commit=False)
 
 # === Depence Func ===
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    async with SessionLocale as session:
+    async with SessionLocal as session:
         yield session
