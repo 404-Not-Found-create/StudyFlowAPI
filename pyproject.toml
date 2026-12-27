@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.165.1",
+    "greenlet>=3.5.6",
     "psycopg[binary]>=3.3.11",
+    "pydantic>=2.13.5",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
-    "uvicorn[standard,standart]>=0.56.0",
+    "uvicorn[standard]>=0.56.0",
 ]
