@@ -4,9 +4,8 @@ from src.schemas.user import (
     UserSchema,
     UserCreateSchema,
     UserUpdateSchema,
-    UserDeleteSchema,
 )
-from src.service.user import UserService
+from src.services.user import UserService
 from src.depence import get_user_service
 from src.exceptions.user import UserNotFound, UserAlreadyExists, NeedIdOrUsername
 
@@ -66,31 +65,67 @@ async def create(
         return await user_service.create(payload)
     except UserAlreadyExists as error:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_409_CONFLICT,
             detail=str(error),
         )
 
 
 @router.delete(
-    path="",
+    path="/id/{id}",
     status_code=status.HTTP_204_NO_CONTENT,
     response_model=None,
-    summary="Удалить пользователя 👤",
-    description="Удалить пользователя из базы данных.",
+    summary="Удалить пользователя по ID 👤",
+    description="Удалить пользователя из базы данных по ID.",
 )
-async def delete(
-    payload: UserDeleteSchema,
+async def delete_by_id(
+    id: int,
     user_service: UserService = Depends(get_user_service),
 ) -> None:
     try:
-        await user_service.delete(payload)
+        await user_service.delete_by_id(id)
     except UserNotFound as error:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=str(error),
+            detail=str(error)
         )
-    except NeedIdOrUsername as error:
+
+
+@router.delete(
+    path="/username/{username}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_model=None,
+    summary="Удалить пользователя по username 👤",
+    description="Удалить пользователя из базы данных по username.",
+)
+async def delete_by_username(
+    username: str,
+    user_service: UserService = Depends(get_user_service),
+) -> None:
+    try:
+        await user_service.delete_by_username(username)
+    except UserNotFound as error:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(error),
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error)
+        )
+
+
+@router.patch(
+    path="/{id}",
+    status_code=status.HTTP_202_ACCEPTED,
+    response_model=UserSchema,
+    summary="Обновить пользователя по ID 👤",
+    description="Обновить пользователя из базы данных по ID.",
+)
+async def update(
+    id: int,
+    payload: UserUpdateSchema,
+    user_service: UserService = Depends(get_user_service),
+) -> UserSchema:
+    try:
+        return await user_service.update(id, payload)
+    except UserNotFound as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error)
         )
