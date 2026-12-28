@@ -38,7 +38,7 @@ class UserRepository:
         await self.db.delete(user_for_delete)
 
     # === Logic Methods ===
-    async def get_by_username(self, username: str) -> UserORM:
+    async def get_by_username(self, username: str) -> UserORM | None:
         statement = select(UserORM).where(UserORM.username == username)
         result = await self.db.execute(statement)
-        return result.one_or_none()
+        return result.scalar_one_or_none()
